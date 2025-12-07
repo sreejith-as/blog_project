@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Admin Panel{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        html, body {
+            height: 100%;
+        }
+        body {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+        .admin-wrapper {
+            display: flex;
+            flex: 1 1 auto;
+            overflow: hidden;
+        }
+        nav.sidebar {
+            width: 220px;
+            background-color: #212529; /* dark */
+            color: white;
+            flex-shrink: 0;
+            padding-top: 1rem;
+        }
+        nav.sidebar a {
+            color: #adb5bd;
+            display: block;
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+        }
+        nav.sidebar a:hover, nav.sidebar a.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+        main.admin-content {
+            flex-grow: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+        }
+        footer.admin-footer {
+            background-color: #212529;
+            color: #adb5bd;
+            text-align: center;
+            padding: 0.75rem;
+            flex-shrink: 0;
+        }
+        .navbar-admin {
+            background-color: #343a40;
+            color: white;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-admin .user-info {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar-admin">
+        <div class="navbar-brand">
+            <a href="{% url 'customadmin:dashboard' %}" style="color: white; text-decoration: none;">Admin Panel</a>
+        </div>
+                    <form class="d-flex" action="{% url 'blog:search' %}" method="get">
+                <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Search..." aria-label="Search">
+                <button class="btn btn-outline-light btn-sm" type="submit">Search</button>
+            </form>
+        <div class="user-info">
+            {% if user.is_authenticated %}
+                Hello, {{ user.username }} |
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-danger">Logout</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="admin-wrapper">
+
+        <main class="admin-content">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <footer class="admin-footer">
+        <small>&copy; {{ year|default:"2025" }} My Blog Admin Panel. All rights reserved.</small>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Delete{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="alert alert-warning">
+    <h2 class="mb-3">Confirm Delete</h2>
+    <p>Are you sure you want to delete the post: <strong>"{{ post.title }}"</strong>?</p>
+
+    <form method="POST" class="d-inline">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Yes, delete</button>
+    </form>
+    <a href="{% url 'blog:post_detail' post.pk %}" class="btn btn-secondary ms-2">Cancel</a>
+  </div>
+</div>
+{% endblock %}

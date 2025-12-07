@@ -1,0 +1,10 @@
+{% extends "admin_base.html" %}
+{% block content %}
+<div class="container mt-5" style="max-width: 400px;">
+  <h1 class="text-center mb-4">Admin Dashboard</h1>
+  <div class="d-flex flex-column align-items-center gap-3">
+    <a href="{% url 'customadmin:user_list' %}" class="btn btn-primary w-50">Manage Users</a>
+    <a href="{% url 'customadmin:post_list' %}" class="btn btn-primary w-50">Manage Posts</a>
+  </div>
+</div>
+{% endblock %}

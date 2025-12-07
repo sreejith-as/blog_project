@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load form_tags %}
+{% block content %}
+  <h2>Register</h2>
+  <form method="POST" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    
+    <div class="mb-3">
+      {{ form.username.label_tag }}
+      {{ form.username|add_class:"form-control" }}
+      <div id="username-feedback" class="form-text"></div>
+      {% if form.username.errors %}
+        <div class="text-danger">{{ form.username.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.email.label_tag }}
+      {{ form.email|add_class:"form-control" }}
+      <div id="email-feedback" class="form-text"></div>
+      {% if form.email.errors %}
+        <div class="text-danger">{{ form.email.errors }}</div>
+      {% endif %}
+    </div>
+
+    {% for field in form %}
+      {% if field.name != 'username' and field.name != 'email' %}
+        <div class="mb-3">
+          {{ field.label_tag }}
+          {{ field|add_class:"form-control" }}
+          {% if field.errors %}
+            <div class="text-danger">{{ field.errors }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+    
+    <button type="submit" class="btn btn-primary">Register</button>
+  </form>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script>
+  $(document).ready(function(){
+      $('#id_username').on('keyup', function(){
+          var username = $(this).val();
+          if (username.length > 3) {
+              $.ajax({
+                  url: "{% url 'validate_username' %}",
+                  data: { 'username': username },
+                  dataType: 'json',
+                  success: function(data){
+                      if(data.is_taken){
+                          $('#username-feedback').text('Username already taken').removeClass('text-success').addClass('text-danger');
+                      } else {
+                          $('#username-feedback').text('Username available').removeClass('text-danger').addClass('text-success');
+                      }
+                  }
+              });
+          } else {
+              $('#username-feedback').text('');
+          }
+      });
+
+      $('#id_email').on('keyup', function(){
+          var email = $(this).val();
+          if (email.length > 5) {
+              $.ajax({
+                  url: "{% url 'validate_email' %}",
+                  data: { 'email': email },
+                  dataType: 'json',
+                  success: function(data){
+                      if(data.is_taken){
+                          $('#email-feedback').text('Email already registered').removeClass('text-success').addClass('text-danger');
+                      } else {
+                          $('#email-feedback').text('Email available').removeClass('text-danger').addClass('text-success');
+                      }
+                  }
+              });
+          } else {
+              $('#email-feedback').text('');
+          }
+      });
+  });
+  </script>
+{% endblock %}

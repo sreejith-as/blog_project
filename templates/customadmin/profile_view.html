@@ -1,0 +1,36 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}{{ profile_user.username }}'s Profile{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        {% if profile_user.userprofile.profile_picture %}
+            <img src="{{ profile_user.userprofile.profile_picture.url }}" alt="Profile picture" width="120" height="120" class="rounded-circle mb-3 border border-secondary">
+        {% else %}
+            <div class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width:120px; height:120px; font-size: 2rem;">
+                {{ profile_user.username|slice:":1"|upper }}
+            </div>
+        {% endif %}
+        <h2>{{ profile_user.get_full_name|default:profile_user.username }}</h2>
+        <p><strong>Username:</strong> {{ profile_user.username }}</p>
+        <p><strong>Email:</strong> {{ profile_user.email }}</p>
+        <p><strong>Contact:</strong> {{ profile_user.userprofile.contact_number|default:"N/A" }}</p>
+        <p><strong>Bio:</strong> {{ profile_user.userprofile.bio|default:"No bio available." }}</p>
+    </div>
+
+    <hr>
+
+    <h4 class="mb-3">{{ profile_user.username }}'s Blog Posts</h4>
+    <ul class="list-group">
+        {% for post in posts %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a>
+                <small class="text-muted">{{ post.created_at|date:"M d, Y" }}</small>
+            </li>
+        {% empty %}
+            <li class="list-group-item">This user has not posted any blogs yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

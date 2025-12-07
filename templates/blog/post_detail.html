@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container d-flex justify-content-center">
+  <div class="w-100" style="max-width: 800px;">
+
+    <h2 class="text-center">{{ post.title }}</h2>
+    <p class="text-center">
+      <a href="{% url 'public_profile' username=post.author.username %}">
+        {{ post.author.username }}
+      </a> |
+      {{ post.created_at|date:"d M Y H:i" }}
+    </p>
+    
+    <p class="text-center">{{ post.content }}</p>
+
+    {% if post.image %}
+      <div class="text-center">
+        <img src="{{ post.image.url }}" 
+            alt="Post Image"
+            class="img-thumbnail mb-3"
+            style="max-width: 100%; height: auto; max-height: 400px;">
+      </div>
+    {% endif %}
+
+    <hr>
+    <h4 class="text-center">Comments</h4>
+
+    {% for comment in post.comments.all %}
+      <div class="mb-3">
+        <strong>{{ comment.author.username }}</strong> said:
+        <p>{{ comment.content }}</p>
+        <small>{{ comment.created_at|date:"d M Y H:i" }}</small>
+        {% if comment.author == user %}
+          <div>
+            <a href="{% url 'blog:edit_comment' comment.pk %}">Edit</a> |
+            <a href="{% url 'blog:delete_comment' comment.pk %}">Delete</a>
+          </div>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p class="text-center">No comments yet.</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+      <div class="text-center">
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'blog:add_comment' post.pk %}">Add Comment</a>
+      </div>
+    {% else %}
+      <p class="text-center">
+        <a href="{% url 'accounts:login' %}">Login</a> to comment.
+      </p>
+    {% endif %}
+
+    <hr>
+    <div class="text-center">
+      {% if user == post.author %}
+        <a href="{% url 'blog:post_update' post.pk %}" class="btn btn-outline-warning">Edit</a> |
+        <a href="{% url 'blog:post_delete' post.pk %}" class="btn btn-outline-danger">Delete</a>
+        <br><br>
+      {% endif %}
+      <a href="{% url 'blog:post_list' %}" class="btn btn-outline-secondary">← Back to posts</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

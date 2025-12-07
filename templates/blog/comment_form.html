@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form.instance.pk %}Edit{% else %}Add{% endif %} Comment{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Comment</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">
+      {% if form.instance.pk %}Update{% else %}Submit{% endif %}
+    </button>
+    <a href="{% url 'blog:post_detail' form.instance.post.pk %}" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>
+{% endblock %}

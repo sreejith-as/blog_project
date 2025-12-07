@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="text-center my-5">
+    <h1>Welcome to the Blog and Image Sharing Website</h1>
+
+    {% if user.is_authenticated %}
+        <p class="lead">Hello, {{ user.first_name }}!</p>
+        <a href="{% url 'profile' %}" class="btn btn-primary me-2">Go to your profile</a>
+        <a href="{% url 'logout' %}" class="btn btn-outline-danger">Logout</a>
+    {% else %}
+        <p class="lead">Welcome, Guest!</p>
+        <a href="{% url 'login' %}" class="btn btn-primary me-2">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-outline-secondary">Register</a>
+    {% endif %}
+</div>
+
+<hr>
+
+<div class="container">
+  <h3 class="text-center mb-4">Recent Posts</h3>
+
+ {% for post in posts %}
+      <div class="mb-4 p-3" style="display: flex; justify-content: center;">
+        {% if post.image %}
+          <img src="{{ post.image.url }}" alt="Post Image" style="height: 100px; width: 100px; object-fit: cover; border-radius: 5px; margin-right: 15px;">
+        {% endif %}
+        <div>
+          <h3><a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a></h3>
+          <p class="mb-1">
+            <a href="{% url 'public_profile' username=post.author.username %}">{{ post.author.username }}</a> | {{ post.created_at|date:"d M Y H:i" }}
+          </p>
+          <p>{{ post.content|truncatewords:30 }}</p>
+        </div>
+      </div>
+      <hr>
+    {% empty %}
+      <p class="text-center">No posts yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

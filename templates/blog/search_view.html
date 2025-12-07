@@ -1,0 +1,55 @@
+{% extends base_template %}
+
+{% block title %}Search Results{% endblock %}
+
+{% block content %}
+<h3 class="text-center mb-4">Search Results for "{{ query }}"</h3>
+<br>
+
+{% if users %}
+<h5 style="display: flex; justify-content: center;">Users</h5>
+<br>
+<ul>
+  {% for user in users %}
+  <div class="mb-4 p-3" style="display: flex; justify-content: center;">
+      {% if is_admin %}
+        <a href="{% url 'customadmin:user_edit' user.id %}">{{ user.username }}</a>
+      {% else %}
+        <a href="{% url 'public_profile' username=user.username %}">{{ user.username }}</a>
+      {% endif %}
+      ({{ user.email }})
+  </div>
+
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if posts %}
+<h5 style="display: flex; justify-content: center;">Posts</h5>
+<br>
+<ul>
+  {% for post in posts %}
+        <div class="mb-4 p-3" style="display: flex; justify-content: center;">
+            {% if post.image %}
+            <img src="{{ post.image.url }}" alt="Post Image" style="height: 100px; width: 100px; object-fit: cover; border-radius: 5px; margin-right: 15px;">
+            {% endif %}
+            <div>
+                <h3><a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a></h3>
+                <p class="mb-1">
+                    <a href="{% url 'public_profile' username=post.author.username %}">{{ post.author.username }}</a> | {{ post.created_at|date:"d M Y H:i" }}
+                </p>
+                <p>{{ post.content|truncatewords:30 }}</p>
+            </div>
+        </div>
+    {% empty %}
+      <p class="text-center">No posts yet.</p>
+    {% endfor %}
+    <hr>
+
+</ul>
+{% endif %}
+
+{% if not users and not posts %}
+<p class="text-center">No results found.</p>
+{% endif %}
+{% endblock %}

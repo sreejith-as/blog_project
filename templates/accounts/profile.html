@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-start" style="min-height: 70vh; padding: 2rem;">
+  <div style="max-width: 400px; width: 100%;">
+    <h2 class="mb-3 text-center">Profile</h2>
+        {% if user.userprofile.profile_picture %}
+      <img src="{{ user.userprofile.profile_picture.url }}" alt="Profile Picture" class="img-thumbnail mt-3 d-block mx-auto" style="max-height: 120px;">
+    {% endif %}
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <br>
+      {{ u_form.as_p }}
+      {{ p_form.as_p }}
+      <button type="submit" class="btn btn-primary w-100">Update</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  /* Ensure full viewport height and remove default margins */
+  body, html {
+    height: 100%;
+    margin: 0;
+  }
+</style>
+
+<div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
+  <div class="w-100" style="max-width: 600px; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); border-radius: 8px;">
+    <h2 class="text-center mb-4">
+      {% if form.instance.pk %}Edit Post{% else %}New Post{% endif %}
+    </h2>
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="text-center mt-3">
+        <button type="submit" class="btn btn-primary">
+          {% if form.instance.pk %}Update{% else %}Create{% endif %}
+        </button>
+        <a href="{% url 'blog:post_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
